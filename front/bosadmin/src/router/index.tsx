@@ -4,6 +4,7 @@ import About from '@/pages/About'
 import Dashboard from '@/pages/Dashboard'
 import Login from '@/pages/Login'
 import NotFound from '@/pages/NotFound'
+import OpenApiManage from '@/pages/Process/OpenApi'
 import RoleManage from '@/pages/System/Role'
 import UserManage from '@/pages/System/User'
 
@@ -18,6 +19,13 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: 'dashboard', element: <Dashboard /> },
+      {
+        path: 'process',
+        children: [
+          { index: true, element: <Navigate to="/process/open-api" replace /> },
+          { path: 'open-api', element: <OpenApiManage /> },
+        ],
+      },
       {
         path: 'system',
         children: [

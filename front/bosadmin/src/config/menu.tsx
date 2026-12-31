@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import {
+  ApiOutlined,
+  ApartmentOutlined,
   DashboardOutlined,
   InfoCircleOutlined,
   SettingOutlined,
@@ -34,6 +36,18 @@ export const menuList: MenuConfigItem[] = [
         key: '/system/role',
         label: '角色管理',
         icon: <TeamOutlined />,
+      },
+    ],
+  },
+  {
+    key: '/process',
+    label: '流程管理',
+    icon: <ApartmentOutlined />,
+    children: [
+      {
+        key: '/process/open-api',
+        label: '开放接口',
+        icon: <ApiOutlined />,
       },
     ],
   },
