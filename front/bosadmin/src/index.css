@@ -1,0 +1,71 @@
+:root {
+  --hooks-colorPrimary: #2563eb;
+  --hooks-colorPrimary5: #e9effd;
+  --hooks-colorPrimary8: #f5f8fe;
+  --hooks-colorBgContainer: #ffffff;
+  --hooks-colorBgContent: #f5f5f5;
+  --hooks-colorBgSider: #ffffff;
+  --hooks-colorBgHeader: #ffffff;
+  --hooks-colorBorderSider: #f0f0f0;
+  --hooks-colorBorderHeader: #f0f0f0;
+  --hooks-colorBorderSecondary: #f0f0f0;
+  --hooks-colorBorder: #d9d9d9;
+  --hooks-colorFill: #d9d9d9;
+  --hooks-colorText: #1f1f1f;
+  --hooks-colorTextHeader: #1f1f1f;
+  --hooks-colorTextSecondary: #8c8c8c;
+  --hooks-colorTextSecondaryHeader: #8c8c8c;
+  --hooks-colorTextTertiary: #bfbfbf;
+  --hooks-colorTextSider: #1f1f1f;
+  --hooks-colorTextSecondarySider: #1f1f1f;
+  --hooks-scrollbarThumb: rgba(0, 0, 0, 0.1);
+  --hooks-borderRadius: 6;
+  --hooks-borderRadiusSM: 4;
+  --hooks-borderRadiusLG: 8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.ant-app,
+.watermark-content {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--hooks-colorText);
+  background-color: var(--hooks-colorBgContainer);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--hooks-scrollbarThumb);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+}
+
+.page-card + .page-card {
+  margin-top: 16px;
+}

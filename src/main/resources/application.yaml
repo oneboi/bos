@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+
+lock:
+  service:
+    type: distributed
+redis:
+  address: 10.0.30.104:6379
+  database: 0
+  password: Yxt@redis2025
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/bos?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # ??SQL
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto # ????
