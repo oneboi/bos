@@ -1,13 +1,9 @@
 package com.oneboi.websockettest.event;
-
-
 import java.io.Serializable;
-
 /**
  * SQL 追踪事件，用于广播执行的 SQL 信息
  */
 public class SqlTraceEvent extends BroadcastEvent<SqlTraceEvent.SqlTraceData> {
-
     public SqlTraceEvent() {
     }
 
@@ -60,7 +56,6 @@ public class SqlTraceEvent extends BroadcastEvent<SqlTraceEvent.SqlTraceData> {
         public Long getStartTime() {
             return startTime;
         }
-
         public void setStartTime(Long startTime) {
             this.startTime = startTime;
         }

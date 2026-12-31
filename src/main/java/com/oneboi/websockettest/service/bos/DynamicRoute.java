@@ -25,7 +25,7 @@ import java.util.Optional;
 public class DynamicRoute {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DynamicRoute.class);
-
+    // 这个对象的作用是管理请求映射，通过它我们可以动态添加和移除路由
     @Autowired
     private RequestMappingHandlerMapping requestMappingHandlerMapping;
 
@@ -51,9 +51,16 @@ public class DynamicRoute {
      * @throws NoSuchMethodException
      */
     public void addDynamicRoute(String url, Class beanClass, String methodName, RequestMethod... methods) throws NoSuchMethodException {
+        // 获取控制器实例
+        // 获取 Spring 的 ApplicationContext，通过它可以获取控制器实例
+        // 这句代码的意思是获取 Spring 的 ApplicationContext，通过它可以获取控制器实例
         ApplicationContext context = requestMappingHandlerMapping.getApplicationContext();
+        // 获取控制器实例
         Object controller = context.getBean(beanClass);
+        //这里为什么要过滤，因为可能存在重载方法，我们只取第一个匹配的方法 index方法是固定的
+        // 这里为什么要过滤，因为可能存在重载方法，我们只取第一个匹配的方法 index方法是固定的
         Optional<Method> first = Arrays.stream(beanClass.getMethods()).filter(m -> m.getName().equals(methodName)).findFirst();
+        // 获取方法对象
         if (!first.isPresent()) {
             throw new NoSuchMethodException("Method " + methodName + " not found in " + beanClass.getName());
         }
@@ -62,10 +69,12 @@ public class DynamicRoute {
         RequestMappingInfo mappingInfo = RequestMappingInfo
                 .paths(url)
                 .methods(methods)  // 根据需求指定请求方法
+                // 使用默认的配置
                 .options(requestMappingHandlerMapping.getBuilderConfiguration())
                 .build();
         // 注册新的 URL 映射
         if (!isUrlMapped(url)) {
+            // 注册新的 URL 映射，所有的url基本注册到了index中，也就意味着我们可以在后端配置controller方法和url的映射
             requestMappingHandlerMapping.registerMapping(mappingInfo, controller, method);
         } else {
             String msg = String.format("url: {} 已经存在映射, 请勿重复添加", url);
@@ -80,16 +89,22 @@ public class DynamicRoute {
      * @throws RuntimeException
      */
     public void removeDynamicRoute(String url) {
-        if (url.indexOf("/")!=0)
-            url = "/" + url;
+        if (url.indexOf("/")!=0) url = "/" + url;
+        // 获取所有映射信息集合
         Map<RequestMappingInfo, HandlerMethod> handlerMethods = requestMappingHandlerMapping.getHandlerMethods();
-        String finalUrl = url;
+        // 获取所有映射信息集合
+        String finalUrl = url; // 创建一个最终的 URL 变量，用于后续比较
+        // 创建一个最终的 URL 变量，用于后续比较
         List<RequestMappingInfo> list = handlerMethods.keySet().stream().toList();
+        // 遍历所有映射信息
         for (RequestMappingInfo mappingInfo: list) {
+            // 检查映射信息是否包含指定的 URL
             if (mappingInfo.getPatternsCondition() != null && mappingInfo.getPatternsCondition().getPatterns().contains(finalUrl)) {
+                // 移除映射信息
                 requestMappingHandlerMapping.unregisterMapping(mappingInfo);
                 LOGGER.debug("已移除 URL 映射: {}", url);
                 continue;
+                // 移除映射信息
             } else if (mappingInfo.getPathPatternsCondition() != null && mappingInfo.getPathPatternsCondition().getDirectPaths().contains(finalUrl)){
                 requestMappingHandlerMapping.unregisterMapping(mappingInfo);
                 LOGGER.debug("已移除 URL 映射: {}", url);

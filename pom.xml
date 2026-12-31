@@ -84,6 +84,12 @@
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
+
+        <dependency>
+            <groupId>com.resolution.thirdparty</groupId>
+            <artifactId>commons-jexl3</artifactId>
+            <version>3.4.0-resolution.1</version>
+        </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
